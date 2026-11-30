@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-27 14:24:51",
+  "updated_at": "2026-11-30 14:19:47",
   "days": [
     {
       "day": "2026-11-23",
@@ -155,6 +155,50 @@
       "option_buy": {
         "taken": false,
         "summary": "No position. BankNifty 64.4% is outside base 20/80 and filler 30/70. Sensex 44.1% is outside base 20/80 and filler 30/70. Nifty 55.9% is outside base 10/90 and filler 30/70."
+      }
+    },
+    {
+      "day": "2026-11-30",
+      "checked_at": "2026-11-30 14:19:47",
+      "scripts": [
+        {
+          "script": "BANKNIFTY",
+          "spot": 63977.3,
+          "pcr": 0.8139,
+          "rank": 0.4576,
+          "tier": "",
+          "side": "",
+          "expiry": "2026-12-29",
+          "reason": "BankNifty 45.8% is outside base 20/80 and filler 30/70."
+        },
+        {
+          "script": "SENSEX",
+          "spot": 84625.82,
+          "pcr": 1.1653,
+          "rank": 0.5424,
+          "tier": "",
+          "side": "",
+          "expiry": "2026-12-03",
+          "reason": "Sensex 54.2% is outside base 20/80 and filler 30/70."
+        },
+        {
+          "script": "NIFTY",
+          "spot": 25960.0,
+          "pcr": 1.1198,
+          "rank": 0.7288,
+          "tier": "filler",
+          "side": "Sell",
+          "expiry": "2026-12-01",
+          "reason": "Nifty 72.9% is a filler Sell."
+        }
+      ],
+      "synthetic": {
+        "taken": true,
+        "summary": "Position taken. Entry 14:05. Filler Sell NIFTY at rank 72.9%."
+      },
+      "option_buy": {
+        "taken": false,
+        "summary": "No position. Option-buy takes a base rank only. BankNifty 45.8% is outside base 20/80 and filler 30/70. Sensex 54.2% is outside base 20/80 and filler 30/70. Nifty 72.9% is a filler Sell."
       }
     }
   ]
