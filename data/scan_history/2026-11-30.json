@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-30",
+  "nifty_oi": [
+    {
+      "updated_at": "2026-11-30 10:05:42",
+      "expiry": "2026-12-01",
+      "atm": 25800.0,
+      "lot_size": 65,
+      "strikes": [
+        {
+          "label": "ITM2",
+          "strike": 25700.0,
+          "call_oi": 5703165,
+          "put_oi": 11067680,
+          "call_ltp": 162.2,
+          "put_ltp": 81.75
+        },
+        {
+          "label": "ITM1",
+          "strike": 25750.0,
+          "call_oi": 5080855,
+          "put_oi": 7269600,
+          "call_ltp": 133.7,
+          "put_ltp": 103.55
+        },
+        {
+          "label": "ATM",
+          "strike": 25800.0,
+          "call_oi": 18018780,
+          "put_oi": 18744050,
+          "call_ltp": 108.2,
+          "put_ltp": 128.35
+        },
+        {
+          "label": "OTM1",
+          "strike": 25850.0,
+          "call_oi": 13866840,
+          "put_oi": 7757100,
+          "call_ltp": 87.4,
+          "put_ltp": 157.7
+        },
+        {
+          "label": "OTM2",
+          "strike": 25900.0,
+          "call_oi": 17994925,
+          "put_oi": 5667220,
+          "call_ltp": 69.75,
+          "put_ltp": 189.8
+        }
+      ],
+      "slot": "2026-11-30 10:00"
+    }
+  ],
+  "sensex_oi": [
+    {
+      "updated_at": "2026-11-30 10:06:37",
+      "expiry": "2026-12-03",
+      "atm": 84000.0,
+      "lot_size": 20,
+      "strikes": [
+        {
+          "label": "ITM2",
+          "strike": 83800.0,
+          "call_oi": 145860,
+          "put_oi": 176300,
+          "call_ltp": 667.25,
+          "put_ltp": 543.6
+        },
+        {
+          "label": "ITM1",
+          "strike": 83900.0,
+          "call_oi": 183720,
+          "put_oi": 258580,
+          "call_ltp": 616.8,
+          "put_ltp": 592.7
+        },
+        {
+          "label": "ATM",
+          "strike": 84000.0,
+          "call_oi": 840800,
+          "put_oi": 777200,
+          "call_ltp": 568.1,
+          "put_ltp": 644.0
+        },
+        {
+          "label": "OTM1",
+          "strike": 84100.0,
+          "call_oi": 453900,
+          "put_oi": 467000,
+          "call_ltp": 523.2,
+          "put_ltp": 697.35
+        },
+        {
+          "label": "OTM2",
+          "strike": 84200.0,
+          "call_oi": 555900,
+          "put_oi": 238520,
+          "call_ltp": 478.8,
+          "put_ltp": 757.3
+        }
+      ],
+      "slot": "2026-11-30 10:00"
+    }
+  ]
+}
