@@ -5,6 +5,8 @@ const PAGES = {
   "sensex-fut": { title: "Sensex future Scan", key: "sensex_fut", kind: "fut" },
   "master": { title: "Synthetic futures", kind: "master", key: "master_strategy" },
   "option-buy": { title: "Option-buy BASE", kind: "option-buy", key: "option_buy" },
+  "intraday-buy": { title: "Intraday Buy Pro", kind: "intraday-buy", key: "intraday_buy" },
+  "intraday-ratio": { title: "Intraday Buy and Sell Pro", kind: "intraday-ratio", key: "intraday_ratio" },
 };
 
 const MASTER_LEDE = {
@@ -12,6 +14,10 @@ const MASTER_LEDE = {
     "Paper from this date. Master PCR base + filler on ATM synthetic CE−PE. Entry 14:05, exit next session 15:00. Filler may book 50% at TP1. Live orders stay off.",
   option_buy:
     "Paper from this date. Master BASE PCR only — buy ATM CE on Buy, ATM PE on Sell. Fixed ₹1 Cr premium sizing with size-slip and STT/charges. Time exit only. Live orders stay off.",
+  intraday_buy:
+    "Paper from this date. 10:00 base PCR only. Buy the call on a low rank, the put on a high rank. Every trade is sized from ₹1 Cr. Entry 10:05, exit the same day 15:15. Live orders stay off.",
+  intraday_ratio:
+    "Paper from this date. 10:00 base PCR only. 3 long lots and 1 short lot, same strike. ₹1 Cr on 1 January, compound inside the year. Entry 10:05, exit the same day 15:25. Live orders stay off.",
 };
 
 const app = document.querySelector("#app");
@@ -180,11 +186,11 @@ function masterRow(row) {
     </article>`;
 }
 
-function optionBuyRow(row) {
+function optionBuyRow(row, book) {
   const exit = row.event === "Exit";
   const shownDate = exit && row.exit_date ? row.exit_date : row.date;
   const pending = !exit && row.exit_clock
-    ? `<p class="meta">Open long ${row.opt_side || ""}. Closes from ${row.exit_clock} next session.</p>`
+    ? `<p class="meta">Open long ${row.opt_side || ""}. ${book && book.same_day ? `Closes today at ${row.exit_clock}.` : `Closes from ${row.exit_clock} next session.`}</p>`
     : "";
   const reason = exit && row.exit_why ? `<p class="meta">${row.exit_why}</p>` : "";
   const result = exit
@@ -200,6 +206,47 @@ function optionBuyRow(row) {
       ${reason}
       ${pending}
       ${result}
+    </article>`;
+}
+
+function ratioRow(row) {
+  const exit = row.event === "Exit";
+  const shownDate = exit && row.exit_date ? row.exit_date : row.date;
+  const pending = !exit && row.exit_clock
+    ? `<p class="meta">Open. Closes today at ${row.exit_clock}.</p>`
+    : "";
+  const reason = exit && row.exit_why ? `<p class="meta">${row.exit_why}</p>` : "";
+  const result = exit
+    ? `<p class="${moneyClass(row.net)}">${inr(row.net)}</p>
+       <p class="meta">long ${row.long_points} pts · short ${row.short_points} pts · charges ${inr(row.charges)} · capital ${inr(row.capital_after)}</p>`
+    : `<p class="meta">${row.long_lots} long · ${row.short_lots} short · capital before ${inr(row.capital_before)}</p>`;
+  return `
+    <article class="card ${exit ? "loka-exit" : ""}">
+      <header><div class="day-title">${exit ? "exit" : "entry"} ${row.time || ""} -- ${shownDate}</div></header>
+      <p>BASE ${row.side || ""} · ${row.script || ""} · strike ${row.strike || ""} · expiry ${row.expiry || ""}</p>
+      <p>Long ${row.long_opt || ""} ${row.long_symbol || ""} @ ${px(row.long_price)} · short ${row.short_opt || ""} ${row.short_symbol || ""} @ ${px(row.short_price)}</p>
+      <p class="meta">PCR ${row.pcr == null ? "n/a" : px(row.pcr)} · rank ${pct(row.pcr_rank)}</p>
+      ${reason}
+      ${pending}
+      ${result}
+    </article>`;
+}
+
+function intradayDecision(decision) {
+  if (!decision || !decision.day) return "";
+  const scripts = (decision.scripts || []).map((row) => {
+    const expiry = row.expiry ? ` · rank uses expiry ${row.expiry}` : "";
+    return `<p class="meta">10:00. ${row.reason || ""} PCR ${px(row.pcr)}${expiry}.</p>`;
+  }).join("");
+  const buy = (decision.buy || {}).summary || "";
+  const ratio = (decision.ratio || {}).summary || "";
+  return `
+    <article class="card">
+      <header><div class="day-title">Morning check ${dayLabel(decision.day)}</div></header>
+      <p class="meta">Checked ${decision.checked_at || ""}</p>
+      <p><b>Intraday Buy Pro.</b> ${buy}</p>
+      <p><b>Intraday Buy and Sell Pro.</b> ${ratio}</p>
+      ${scripts}
     </article>`;
 }
 
@@ -226,7 +273,7 @@ function decisionCard(decision) {
     </article>`;
 }
 
-function paperPage(desk, key, title, rowFn) {
+function paperPage(desk, key, title, rowFn, emptyNote, decisionHtml) {
   const book = desk[key] || {};
   if (!book.saved) {
     return `
@@ -235,13 +282,13 @@ function paperPage(desk, key, title, rowFn) {
       <p class="status">The paper book is not on this page yet.</p>`;
   }
   const lede = (MASTER_LEDE[key] || "").replace("this date", book.started_on || "today");
-  const rows = (book.rows || []).map(rowFn).join("")
-    || `<p class="status">No trade yet. Signal after 14:00, entry from 14:05.</p>`;
+  const rows = (book.rows || []).map((row) => rowFn(row, book)).join("")
+    || `<p class="status">${emptyNote || "No trade yet. Signal after 14:00, entry from 14:05."}</p>`;
   return `
     <a class="back" href="#">&larr; Landing</a>
     <h1>${title}</h1>
     <p class="lede">${lede}</p>
-    ${decisionCard(desk.paper_decision)}
+    ${decisionHtml == null ? decisionCard(desk.paper_decision) : decisionHtml}
     <p class="${moneyClass(book.realised)}">${inr(book.realised)}</p>
     <p class="meta">Profit and loss · capital ${inr(book.capital)} from ${inr(book.starting_capital)} · saved ${book.updated_at || ""}</p>
     ${rows}`;
@@ -265,11 +312,14 @@ function landing(desk) {
     ["sensex-fut", "Sensex future Scan", latestClock(desk.sensex_fut), ""],
     ["master", "Synthetic futures", paperLabel(desk.master_strategy), "wide"],
     ["option-buy", "Option-buy BASE", paperLabel(desk.option_buy), "wide"],
+    ["intraday-ratio", "Intraday Buy and Sell Pro", paperLabel(desk.intraday_ratio), "wide"],
+    ["intraday-buy", "Intraday Buy Pro", paperLabel(desk.intraday_buy), "wide"],
   ];
   return `
     <h1>Scan desk</h1>
-    <p class="lede">Paper strategies: Master synthetic + option-buy only. Newest reading at the top of each scan page. Updated ${desk.generated_at}.</p>
+    <p class="lede">Paper strategies: two overnight Master books and two morning intraday books. Newest reading at the top of each scan page. Updated ${desk.generated_at}.</p>
     ${decisionCard(desk.paper_decision)}
+    ${intradayDecision(desk.intraday_decision)}
     ${sessionBlock(desk.fut_days)}
     <nav class="tiles">
       ${tiles.map(([id, title, sub, extra]) => `
@@ -287,6 +337,8 @@ function render(desk) {
   }
   if (page.kind === "master") app.innerHTML = paperPage(desk, page.key, page.title, masterRow);
   else if (page.kind === "option-buy") app.innerHTML = paperPage(desk, page.key, page.title, optionBuyRow);
+  else if (page.kind === "intraday-buy") app.innerHTML = paperPage(desk, page.key, page.title, optionBuyRow, "No trade yet. Signal at 10:00, entry at 10:05.", intradayDecision(desk.intraday_decision));
+  else if (page.kind === "intraday-ratio") app.innerHTML = paperPage(desk, page.key, page.title, ratioRow, "No trade yet. Signal at 10:00, entry at 10:05.", intradayDecision(desk.intraday_decision));
   else if (page.kind === "oi") app.innerHTML = listPage(page.title, desk[page.key] || [], oiCard);
   else {
     const days = (desk.fut_days || []).filter((card) => card.name === page.title.split(" ")[0].toUpperCase());

@@ -20,6 +20,7 @@ from src.master_strategy import BOOK_PATH as MASTER_BOOK_PATH
 from src.master_strategy import NAME as MASTER_NAME
 from src.option_buy_strategy import BOOK_PATH as OPTION_BUY_BOOK_PATH
 from src.option_buy_strategy import NAME as OPTION_BUY_NAME
+from src.intraday_pro import BUY_BOOK, BUY_NAME, RATIO_BOOK, RATIO_NAME, load_decision
 from src.paper_decision import latest_decision
 from src.paths import ROOT
 from src.pcr import BandPcr, StrikePcr
@@ -65,7 +66,7 @@ def _merge_cards(older, newer) -> list:
 
 
 def build_desk(root: Path = ROOT, today: date | None = None) -> dict:
-    """Public desk: OI/fut scans + the two Master paper strategies only."""
+    """Public desk: OI/fut scans, the two overnight books, and the two morning books."""
     history_dir = root / "data" / "scan_history"
     prune_old_scans(history_dir, today)
     history = _load_history(history_dir, today)
@@ -77,7 +78,10 @@ def build_desk(root: Path = ROOT, today: date | None = None) -> dict:
         "sensex_fut": _future_cards(history.get("sensex_fut") or []),
         "master_strategy": _master_synth(root / "data" / MASTER_BOOK_PATH.name),
         "option_buy": _option_buy(root / "data" / OPTION_BUY_BOOK_PATH.name),
+        "intraday_buy": _intraday_buy(root / "data" / BUY_BOOK.name),
+        "intraday_ratio": _intraday_ratio(root / "data" / RATIO_BOOK.name),
         "paper_decision": latest_decision(root / "data" / "paper_decision.json"),
+        "intraday_decision": load_decision(root / "data" / "intraday_pro_decision.json"),
         "fut_days": _fut_days(root, today),
     }
     return _strip_tokens(desk)
@@ -478,6 +482,83 @@ def _option_buy(path: Path) -> dict:
         "flat": open_row is None,
         "open": open_row,
         "rows": rows,
+    }
+
+
+def _intraday_buy(path: Path) -> dict:
+    card = _option_buy(path)
+    if not card["saved"]:
+        card["name"] = BUY_NAME
+    card["same_day"] = True
+    return card
+
+
+def _ratio_row(trade: dict, event: str) -> dict:
+    entry = event == "Entry"
+    return {
+        "date": _dmy(trade.get("entry_date")),
+        "event": event,
+        "time": trade.get("entry_clock") if entry else trade.get("exit_clock"),
+        "exit_date": "" if entry else _dmy(trade.get("exit_date")),
+        "script": trade.get("script"),
+        "tier": trade.get("tier") or "base",
+        "side": trade.get("side"),
+        "strike": trade.get("strike"),
+        "expiry": trade.get("expiry"),
+        "long_opt": trade.get("long_opt"),
+        "short_opt": trade.get("short_opt"),
+        "long_symbol": trade.get("long_symbol"),
+        "short_symbol": trade.get("short_symbol"),
+        "long_price": trade.get("long_entry") if entry else trade.get("long_exit"),
+        "short_price": trade.get("short_entry") if entry else trade.get("short_exit"),
+        "long_lots": trade.get("long_lots"),
+        "short_lots": trade.get("short_lots"),
+        "pcr": trade.get("pcr"),
+        "pcr_rank": trade.get("pcr_rank"),
+        "long_points": None if entry else trade.get("long_points"),
+        "short_points": None if entry else trade.get("short_points"),
+        "net": None if entry else trade.get("net"),
+        "charges": None if entry else trade.get("charges"),
+        "exit_why": "" if entry else (trade.get("exit_why") or ""),
+        "capital_before": trade.get("capital_before"),
+        "capital_after": None if entry else trade.get("capital_after"),
+    }
+
+
+def _intraday_ratio(path: Path) -> dict:
+    empty = _empty_paper(RATIO_NAME)
+    empty["same_day"] = True
+    if not path.exists():
+        return empty
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return empty
+    if not isinstance(raw, dict):
+        return empty
+    position = raw.get("position") if isinstance(raw.get("position"), dict) else None
+    open_row = _ratio_row(position, "Entry") if position else None
+    if open_row:
+        open_row["exit_clock"] = position.get("exit_clock")
+    rows: list[dict] = []
+    if open_row:
+        rows.append(open_row)
+    for trade in reversed(list(raw.get("closed") or [])):
+        if isinstance(trade, dict):
+            rows.append(_ratio_row(trade, "Entry"))
+            rows.append(_ratio_row(trade, "Exit"))
+    return {
+        "name": str(raw.get("name") or RATIO_NAME),
+        "saved": True,
+        "started_on": _dmy(raw.get("started_on")),
+        "starting_capital": raw.get("starting_capital"),
+        "capital": raw.get("capital"),
+        "realised": raw.get("realised_pnl"),
+        "updated_at": raw.get("updated_at"),
+        "flat": open_row is None,
+        "open": open_row,
+        "rows": rows,
+        "same_day": True,
     }
 
 
