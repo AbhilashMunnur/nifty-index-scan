@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 11:11:29",
+  "updated_at": "2026-12-01 11:15:55",
   "expiry": "2026-12-03",
   "atm": 84400.0,
   "lot_size": 20,
@@ -7,42 +7,42 @@
     {
       "label": "ITM2",
       "strike": 84200.0,
-      "call_oi": 247160,
-      "put_oi": 388740,
-      "call_ltp": 608.1,
-      "put_ltp": 425.6
+      "call_oi": 241820,
+      "put_oi": 391260,
+      "call_ltp": 626.5,
+      "put_ltp": 413.0
     },
     {
       "label": "ITM1",
       "strike": 84300.0,
-      "call_oi": 247560,
-      "put_oi": 467820,
-      "call_ltp": 553.5,
-      "put_ltp": 470.45
+      "call_oi": 251520,
+      "put_oi": 480560,
+      "call_ltp": 571.0,
+      "put_ltp": 457.95
     },
     {
       "label": "ATM",
       "strike": 84400.0,
-      "call_oi": 468740,
-      "put_oi": 541020,
-      "call_ltp": 504.65,
-      "put_ltp": 521.1
+      "call_oi": 478420,
+      "put_oi": 569360,
+      "call_ltp": 520.35,
+      "put_ltp": 505.5
     },
     {
       "label": "OTM1",
       "strike": 84500.0,
-      "call_oi": 1078620,
-      "put_oi": 820800,
-      "call_ltp": 457.0,
-      "put_ltp": 571.6
+      "call_oi": 1098020,
+      "put_oi": 796300,
+      "call_ltp": 471.7,
+      "put_ltp": 558.55
     },
     {
       "label": "OTM2",
       "strike": 84600.0,
-      "call_oi": 579780,
-      "put_oi": 521180,
-      "call_ltp": 411.1,
-      "put_ltp": 630.4
+      "call_oi": 570040,
+      "put_oi": 495300,
+      "call_ltp": 423.85,
+      "put_ltp": 613.2
     }
   ]
 }
