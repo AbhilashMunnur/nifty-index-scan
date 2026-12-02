@@ -23,6 +23,7 @@ from src.broker_adapter import OrderIntent, PaperBroker, get_broker
 from src.clock_fill import choose_price, fill_wait, poll_pair_open
 from src.master_book import MasterBook
 from src.master_strategy import (
+    hedge_strikes,
     ENTRY_CLOCK,
     EXIT_CLOCK,
     NAME,
@@ -124,6 +125,51 @@ def _atm_legs(market, symbol: str, spot: float, *, after: date | None = None) ->
     }
 
 
+def _symbol_for(market, symbol: str, token: str) -> str:
+    market._load_instruments()
+    rows = (market._option_rows or {}).get(symbol) or []
+    for row in rows:
+        if str(row.get("token") or "") == token:
+            return str(row.get("symbol") or row.get("name") or "")
+    return ""
+
+
+def _hedged_legs(market, symbol: str, spot: float, side: str, *, after: date | None = None) -> dict | None:
+    """Long the ATM option and short the ITM2 option. A missing short quote is a skip."""
+    band = market.get_atm_band_pcr(symbol, spot, wings=WINGS, after=after)
+    if not band:
+        return None
+    atm = next((row for row in band.strikes if row.label == "ATM"), None)
+    otm1 = next((row for row in band.strikes if row.label == "OTM1"), None)
+    if not atm or not otm1 or atm.call_ltp is None or atm.put_ltp is None:
+        return None
+    step = int(otm1.strike) - int(atm.strike)
+    if step <= 0:
+        return None
+    call_strike, put_strike = hedge_strikes(int(atm.strike), step, side)
+    call = next((row for row in band.strikes if int(row.strike) == call_strike), None)
+    put = next((row for row in band.strikes if int(row.strike) == put_strike), None)
+    if (
+        not call or not put or not call.call_token or not put.put_token
+        or call.call_ltp is None or put.put_ltp is None
+    ):
+        return None
+    return {
+        "expiry": band.expiry,
+        "lot_size": int(band.lot_size),
+        "strike": int(atm.strike),
+        "call_strike": call_strike,
+        "put_strike": put_strike,
+        "call_token": call.call_token,
+        "put_token": put.put_token,
+        "call_symbol": _symbol_for(market, symbol, call.call_token),
+        "put_symbol": _symbol_for(market, symbol, put.put_token),
+        "call_ltp": float(call.call_ltp),
+        "put_ltp": float(put.put_ltp),
+        "pcr": float(band.pcr) if getattr(band, "pcr", None) is not None else _band_pcr(band),
+    }
+
+
 def _band_pcr(band) -> float | None:
     ce = sum(int(s.call_oi or 0) for s in band.strikes)
     pe = sum(int(s.put_oi or 0) for s in band.strikes)
@@ -139,9 +185,10 @@ def _position_marks(market, pos: dict) -> tuple[float, float] | None:
     put_token = str(pos.get("put_token") or "")
     if call_token in ("", "hist") or put_token in ("", "hist"):
         expiry = date.fromisoformat(str(pos["expiry"])[:10])
-        strike = float(pos["strike"])
-        call = market.option_contract(pos["script"], expiry, strike, "CE")
-        put = market.option_contract(pos["script"], expiry, strike, "PE")
+        call_strike = float(pos.get("call_strike") or pos["strike"])
+        put_strike = float(pos.get("put_strike") or pos["strike"])
+        call = market.option_contract(pos["script"], expiry, call_strike, "CE")
+        put = market.option_contract(pos["script"], expiry, put_strike, "PE")
         if not call or not put:
             return None
         call_token, put_token = call["token"], put["token"]
@@ -435,9 +482,9 @@ def run_master_tick(
         ):
             legs = pinned_legs
         else:
-            legs = _atm_legs(market, sig["script"], float(sig["spot"]), after=day)
+            legs = _hedged_legs(market, sig["script"], float(sig["spot"]), sig["side"], after=day)
         if not legs:
-            lines.append(f"  entry failed — ATM legs missing for {sig['script']}")
+            lines.append(f"  entry failed — ATM long or ITM2 short quote missing for {sig['script']}")
             return lines
         ce_raw, pe_raw, fill_source = _pinned_open(
             market,
@@ -473,6 +520,8 @@ def run_master_tick(
             put_token=legs["put_token"],
             put_entry=pe_e,
             strike=int(legs["strike"]),
+            call_strike=int(legs.get("call_strike") or legs["strike"]),
+            put_strike=int(legs.get("put_strike") or legs["strike"]),
             expiry=str(legs["expiry"]),
             lot_size=int(legs["lot_size"]),
             entry_clock=stamp_at.strftime("%H:%M"),

@@ -6,7 +6,7 @@ Tier-1 BASE (priority over filler):
   BANKNIFTY aligned: same as Sensex
 
 Tier-2 FILLER (only if that script has no base signal that day):
-  soft PCR: Buy if rank≤0.30, Sell if rank≥0.70
+  soft PCR: Buy if rank≤0.25, Sell if rank≥0.75
 
 Overlap (one trade/day): prefer any BASE, else FILLER; among scripts
   BANKNIFTY > SENSEX > NIFTY
@@ -16,6 +16,8 @@ Timing (honest):
   Entry window 14:05–14:25 at option OPEN (else LTP) ± slip.
   If that book is still flat, a 15:00 PCR rank is checked on its own history.
   Only a base rank at 15:00 is taken, at the 15:05 open.
+  The long option is the ATM strike. The short option is ITM2.
+  A Buy sells the put two strikes above ATM. A Sell sells the call two strikes below.
   Exit next session from 15:00 at option OPEN (else LTP) ± slip.
   Filler only: book 50% if unrealized synthetic pts ≥ TP1
     (200 for Nifty, 500 for BN/Sensex). Remainder to time exit.
@@ -58,7 +60,7 @@ BASE = {
     "SENSEX": ("aligned", 0.20, 0.80),
     "BANKNIFTY": ("aligned", 0.20, 0.80),
 }
-FILLER_LO, FILLER_HI = 0.30, 0.70
+FILLER_LO, FILLER_HI = 0.25, 0.75
 PRIORITY = ("BANKNIFTY", "SENSEX", "NIFTY")
 
 # Partial TP1 (synthetic points); scale for heavier underlyings
@@ -66,6 +68,23 @@ TP1 = {"NIFTY": 200.0, "SENSEX": 500.0, "BANKNIFTY": 500.0}
 PARTIAL_FRAC = 0.5
 
 STRIKE_STEP = {"NIFTY": 50, "SENSEX": 100, "BANKNIFTY": 100}
+
+
+def hedge_strikes(atm: int, step: int, side: str) -> tuple[int, int]:
+    """Call strike and put strike. The long option is ATM. The short is ITM2.
+
+    A Buy is long the ATM call and short the put two strikes above ATM.
+    A Sell is long the ATM put and short the call two strikes below ATM.
+    """
+    if int(step) <= 0:
+        raise ValueError("strike step must be positive")
+    center = int(atm)
+    gap = 2 * int(step)
+    if side == "Buy":
+        return center, center + gap
+    if side == "Sell":
+        return center - gap, center
+    raise ValueError(f"unknown side {side}")
 WINGS = 6  # ATM ± 6
 
 

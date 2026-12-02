@@ -226,6 +226,8 @@ class IntradayRatioBook(_Book):
         strike: int,
         expiry: str,
         lot_size: int,
+        call_strike: int | None = None,
+        put_strike: int | None = None,
         long_symbol: str,
         long_token: str,
         long_raw: float,
@@ -254,6 +256,8 @@ class IntradayRatioBook(_Book):
             "pcr": round(float(pcr), 4),
             "pcr_rank": round(float(pcr_rank), 4),
             "strike": int(strike),
+            "call_strike": int(call_strike if call_strike is not None else strike),
+            "put_strike": int(put_strike if put_strike is not None else strike),
             "expiry": expiry,
             "lot_size": int(lot_size),
             "long_opt": long_opt,
@@ -277,7 +281,10 @@ class IntradayRatioBook(_Book):
         self.save()
         return (
             f"{self.name}: BASE {side} {script} {sized['buy_lots']} long {long_opt} / "
-            f"{sized['sell_lots']} short {short_opt} @ {strike} | rank {pcr_rank:.2%} | paper only"
+            f"{sized['sell_lots']} short {short_opt} "
+            f"CE {int(call_strike if call_strike is not None else strike)} / "
+            f"PE {int(put_strike if put_strike is not None else strike)} "
+            f"| rank {pcr_rank:.2%} | paper only"
         )
 
     def exit(

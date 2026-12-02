@@ -15,7 +15,9 @@ class _Book:
 
 def test_middle_rank_says_which_band_was_missed():
     assert "outside base 20/80" in script_reason("SENSEX", 0.492, "", "")
+    assert "filler 25/75" in script_reason("SENSEX", 0.492, "", "")
     assert "outside base 10/90" in script_reason("NIFTY", 0.644, "", "")
+    assert "filler 25/75" in script_reason("NIFTY", 0.644, "", "")
     assert script_reason("SENSEX", 0.85, "base", "Sell") == "Sensex 85.0% is a base Sell."
 
 

@@ -3,7 +3,7 @@
 Both read the 10:00 PCR rank on its own history. A base rank only.
 BankNifty, then Sensex, then Nifty. Entry is the 10:05 open.
 Buy Pro buys one option and exits at 15:15, sized from a fresh ₹1 Cr.
-Buy and Sell Pro is 3 long and 1 short of the same strike, exits at 15:25,
+Buy and Sell Pro is 3 long lots at ATM and 1 short lot at ITM2, exits at 15:25,
 and compounds a ₹1 Cr stake inside the calendar year.
 Live broker orders stay off. The overnight Master books are not changed.
 """
@@ -59,7 +59,7 @@ def size_three_to_one(
     lot_size: int,
     symbol: str,
 ) -> dict | None:
-    """3 long lots for each 1 short lot. Size-slip, same strike, no lot cap."""
+    """3 long lots for each 1 short lot. Size-slip, no lot cap. The short strike is chosen by the caller."""
     if equity <= 0 or raw_long <= 0 or raw_short <= 0 or lot_size < 1:
         return None
     margin = margin_per_lot(symbol, spot, lot_size)

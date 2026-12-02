@@ -1,8 +1,17 @@
 from datetime import date, datetime
 
-from src.master_strategy import load_pcr_history, remember_pcr, save_pcr_history, second_entry_window
+from src.master_strategy import classify_tier, load_pcr_history, remember_pcr, save_pcr_history, second_entry_window
 from src.option_buy_strategy import pick_base_signal
 from src.paper_decision import add_second_clock, record_decision
+
+
+def test_paper_filler_band_is_25_75():
+    assert classify_tier("NIFTY", 0.25) == ("filler", "Buy")
+    assert classify_tier("NIFTY", 0.26) == (None, None)
+    assert classify_tier("NIFTY", 0.74) == (None, None)
+    assert classify_tier("NIFTY", 0.75) == ("filler", "Sell")
+    assert classify_tier("BANKNIFTY", 0.20) == ("base", "Buy")
+    assert classify_tier("BANKNIFTY", 0.25) == ("filler", "Buy")
 
 
 def test_fifteen_oh_five_is_its_own_window():

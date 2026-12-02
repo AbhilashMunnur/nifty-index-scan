@@ -2,10 +2,19 @@ import json
 from datetime import date, datetime, time
 from pathlib import Path
 
-from src.desk import build_desk
+from src.desk import _pair_strike, build_desk
 from src.intraday_pro import FIRST_DAY, exit_due, record_morning, size_three_to_one
+from src.master_strategy import hedge_strikes
 from src.intraday_pro_book import IntradayBuyBook, IntradayRatioBook
 from src.option_buy_strategy import STARTING_CAPITAL, size_from_premium
+
+
+def test_short_is_two_strikes_in_the_money_and_the_long_stays_at_the_money():
+    assert hedge_strikes(26000, 50, "Buy") == (26000, 26100)
+    assert hedge_strikes(26000, 50, "Sell") == (25900, 26000)
+    assert hedge_strikes(64000, 100, "Buy") == (64000, 64200)
+    assert _pair_strike({"strike": 26000, "call_strike": 26000, "put_strike": 26100}) == "CE 26000 / PE 26100"
+    assert _pair_strike({"strike": 26000}) == 26000
 
 
 def test_three_long_for_each_short_and_stake_fits():

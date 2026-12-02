@@ -18,6 +18,7 @@ from src.master_book import MasterBook  # noqa: E402
 from src.master_live import (  # noqa: E402
     LIVE_SCRIPTS,
     _atm_legs,
+    _hedged_legs,
     _load_pending as load_master_pending,
     _position_marks,
     collect_signals,
@@ -51,10 +52,13 @@ def _signal_for(day, pending: dict | None, candidates: list[dict] | None, pick) 
     return chosen
 
 
-def _legs_for(market, sig: dict | None, day) -> dict | None:
+def _legs_for(market, sig: dict | None, day, *, hedged: bool = False) -> dict | None:
     if not sig:
         return None
-    legs = _atm_legs(market, sig["script"], float(sig["spot"]), after=day)
+    if hedged:
+        legs = _hedged_legs(market, sig["script"], float(sig["spot"]), sig["side"], after=day)
+    else:
+        legs = _atm_legs(market, sig["script"], float(sig["spot"]), after=day)
     if not legs:
         return None
     legs = dict(legs)
@@ -131,7 +135,7 @@ def _second_base(market, at):
     ob = OptionBuyBook()
     want_syn = not syn.is_open and not syn.entered_on(day)
     want_opt = not ob.is_open and not ob.entered_on(day)
-    pinned_synth = _legs_for(market, _signal_for(day, None, bases, pick_signal), day) if want_syn else None
+    pinned_synth = _legs_for(market, _signal_for(day, None, bases, pick_signal), day, hedged=True) if want_syn else None
     pinned_opt = _legs_for(market, _signal_for(day, None, bases, pick_base_signal), day) if want_opt else None
     if pinned_synth or pinned_opt:
         names = []
@@ -216,6 +220,7 @@ def main() -> None:
                 market,
                 _signal_for(day, load_master_pending(), candidates, pick_signal),
                 day,
+                hedged=True,
             )
             pinned_opt = _legs_for(
                 market,

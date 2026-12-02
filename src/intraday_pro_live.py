@@ -29,7 +29,7 @@ from src.intraday_pro import (
     long_short,
 )
 from src.intraday_pro_book import IntradayBuyBook, IntradayRatioBook
-from src.master_live import LIVE_SCRIPTS, _atm_legs, _pinned_open, collect_signals
+from src.master_live import LIVE_SCRIPTS, _atm_legs, _hedged_legs, _pinned_open, collect_signals
 from src.option_buy_live import _official_raw
 from src.option_buy_strategy import pick_base_signal
 
@@ -205,11 +205,11 @@ def run_ratio_tick(
     if not sig:
         lines.append("  no base rank. Filler is not taken.")
         return lines
-    legs = pinned_legs if pinned_legs and pinned_legs.get("script") == sig["script"] else _atm_legs(
-        market, sig["script"], float(sig["spot"]), after=at.date()
+    legs = pinned_legs if pinned_legs and pinned_legs.get("script") == sig["script"] else _hedged_legs(
+        market, sig["script"], float(sig["spot"]), sig["side"], after=at.date()
     )
     if not legs:
-        lines.append(f"  entry failed — ATM quote missing for {sig['script']}")
+        lines.append(f"  entry failed — ATM long or ITM2 short quote missing for {sig['script']}")
         return lines
     long_opt, short_opt = long_short(sig["side"])
     long_leg = _leg(legs, long_opt)
@@ -242,6 +242,8 @@ def run_ratio_tick(
         pcr=float(sig["pcr"]),
         pcr_rank=float(sig["rank"]),
         strike=int(legs["strike"]),
+        call_strike=int(legs.get("call_strike") or legs["strike"]),
+        put_strike=int(legs.get("put_strike") or legs["strike"]),
         expiry=str(legs["expiry"]),
         lot_size=int(legs["lot_size"]),
         long_symbol=long_leg[0],

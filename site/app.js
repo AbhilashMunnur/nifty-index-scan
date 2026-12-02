@@ -11,13 +11,13 @@ const PAGES = {
 
 const MASTER_LEDE = {
   master_strategy:
-    "Paper from this date. Master PCR base + filler on ATM synthetic CE−PE. Entry 14:05, exit next session 15:00. Filler may book 50% at TP1. Live orders stay off.",
+    "Paper from this date. Master PCR base + filler. Filler is 25/75, both buys and sells. Long the ATM option, short the option two strikes in the money. Entry 14:05, exit next session 15:00. Filler may book 50% at TP1. Live orders stay off.",
   option_buy:
     "Paper from this date. Master BASE PCR only — buy ATM CE on Buy, ATM PE on Sell. Fixed ₹1 Cr premium sizing with size-slip and STT/charges. Time exit only. Live orders stay off.",
   intraday_buy:
     "Paper from this date. 10:00 base PCR only. Buy the call on a low rank, the put on a high rank. Every trade is sized from ₹1 Cr. Entry 10:05, exit the same day 15:15. Live orders stay off.",
   intraday_ratio:
-    "Paper from this date. 10:00 base PCR only. 3 long lots and 1 short lot, same strike. ₹1 Cr on 1 January, compound inside the year. Entry 10:05, exit the same day 15:25. Live orders stay off.",
+    "Paper from this date. 10:00 base PCR only. 3 long ATM lots and 1 short ITM2 lot. ₹1 Cr on 1 January, compound inside the year. Entry 10:05, exit the same day 15:25. Live orders stay off.",
 };
 
 const app = document.querySelector("#app");

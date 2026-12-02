@@ -112,6 +112,8 @@ class MasterBook:
         put_entry: float,
         strike: int,
         expiry: str,
+        call_strike: int | None = None,
+        put_strike: int | None = None,
         lot_size: int,
         entry_clock: str = "14:05",
     ) -> str:
@@ -139,6 +141,8 @@ class MasterBook:
             "put_token": put_token,
             "put_entry": round(float(put_entry), 2),
             "strike": int(strike),
+            "call_strike": int(call_strike if call_strike is not None else strike),
+            "put_strike": int(put_strike if put_strike is not None else strike),
             "expiry": expiry,
             "lots": int(lots),
             "lot_size": int(lot_size),
@@ -152,8 +156,10 @@ class MasterBook:
         }
         self.save()
         return (
-            f"{self.name}: {tier.upper()} {side} {script} {lots} lots @ {strike} "
-            f"CE {call_entry:.2f} / PE {put_entry:.2f} | PCR rank {pcr_rank:.2%} | paper only"
+            f"{self.name}: {tier.upper()} {side} {script} {lots} lots "
+            f"CE {int(call_strike if call_strike is not None else strike)} @ {call_entry:.2f} / "
+            f"PE {int(put_strike if put_strike is not None else strike)} @ {put_entry:.2f} "
+            f"| PCR rank {pcr_rank:.2%} | paper only"
         )
 
     def mark_points(self, call_px: float, put_px: float) -> float:

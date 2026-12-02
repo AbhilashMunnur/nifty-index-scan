@@ -33,7 +33,7 @@ from src.intraday_pro import (  # noqa: E402
 from src.intraday_pro_book import IntradayBuyBook, IntradayRatioBook  # noqa: E402
 from src.intraday_pro_live import collect_morning, run_buy_tick, run_ratio_tick  # noqa: E402
 from src.market import IndexMarket  # noqa: E402
-from src.master_live import LIVE_SCRIPTS, _atm_legs, now_ist  # noqa: E402
+from src.master_live import LIVE_SCRIPTS, _atm_legs, _hedged_legs, now_ist  # noqa: E402
 from src.option_buy_strategy import pick_base_signal  # noqa: E402
 from src.paper_decision import trade_opened_on  # noqa: E402
 from src.scan_slots import is_trading_day  # noqa: E402
@@ -135,12 +135,12 @@ def _record(at: datetime, readings: list[dict], buy_lines: list[str], ratio_line
     )
 
 
-def _run_entries(market, at: datetime, candidates, pinned) -> tuple[list[str], list[str]]:
+def _run_entries(market, at: datetime, candidates, pinned_buy, pinned_ratio) -> tuple[list[str], list[str]]:
     print(f"\n--- {BUY_NAME} ---")
     buy_lines = []
     for line in run_buy_tick(
         market, IntradayBuyBook(), PaperBroker(log_path=BUY_INTENT), at,
-        candidates=candidates, pinned_legs=pinned, open_wait=OPEN_WAIT,
+        candidates=candidates, pinned_legs=pinned_buy, open_wait=OPEN_WAIT,
     ):
         print(line)
         buy_lines.append(line)
@@ -148,7 +148,7 @@ def _run_entries(market, at: datetime, candidates, pinned) -> tuple[list[str], l
     ratio_lines = []
     for line in run_ratio_tick(
         market, IntradayRatioBook(), PaperBroker(log_path=RATIO_INTENT), at,
-        candidates=candidates, pinned_legs=pinned, open_wait=OPEN_WAIT,
+        candidates=candidates, pinned_legs=pinned_ratio, open_wait=OPEN_WAIT,
     ):
         print(line)
         ratio_lines.append(line)
@@ -194,24 +194,33 @@ def main() -> None:
             from src.master_live import LAST_READINGS
 
             readings = list(LAST_READINGS)
-            pinned = None
+            pinned_buy = None
+            pinned_ratio = None
             if phase == "entry_arm" and allowed(at.date()):
                 chosen = pick_base_signal(candidates)
                 if chosen:
                     print(f"Chosen base {chosen['side']} {chosen['script']}. Waiting for 10:05:00 IST.")
                     if wait_until(ENTRY_AT, early_limit_s=10 * 60):
-                        pinned = _atm_legs(market, chosen["script"], float(chosen["spot"]), after=at.date())
-                        if pinned:
-                            pinned["script"] = chosen["script"]
-                            pinned = _restamp(market, pinned)
+                        pinned_buy = _atm_legs(market, chosen["script"], float(chosen["spot"]), after=at.date())
+                        pinned_ratio = _hedged_legs(
+                            market, chosen["script"], float(chosen["spot"]), chosen["side"], after=at.date()
+                        )
+                        if pinned_buy:
+                            pinned_buy["script"] = chosen["script"]
+                            pinned_buy = _restamp(market, pinned_buy)
                         else:
                             print(f"Base {chosen['script']} had no ATM quote at 10:05.")
+                        if pinned_ratio:
+                            pinned_ratio["script"] = chosen["script"]
+                            pinned_ratio = _restamp(market, pinned_ratio)
+                        else:
+                            print(f"Base {chosen['script']} had no ITM2 short quote at 10:05.")
                 else:
                     print("No base rank. Filler is not taken.")
                 at = now_ist()
             elif not allowed(at.date()):
                 print(f"Ranks saved. Entries start {FIRST_DAY.isoformat()}.")
-            buy_lines, ratio_lines = _run_entries(market, at, candidates, pinned)
+            buy_lines, ratio_lines = _run_entries(market, at, candidates, pinned_buy, pinned_ratio)
             _record(at, readings, buy_lines, ratio_lines)
         elif phase in ("buy_exit_arm", "between_exits", "ratio_exit_late", "off"):
             if phase == "off" and not buy.is_open and not ratio.is_open:

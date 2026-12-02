@@ -351,6 +351,14 @@ def _empty_paper(name: str) -> dict:
     }
 
 
+def _pair_strike(trade: dict):
+    call = trade.get("call_strike")
+    put = trade.get("put_strike")
+    if call not in (None, "") and put not in (None, "") and int(call) != int(put):
+        return f"CE {int(call)} / PE {int(put)}"
+    return trade.get("strike")
+
+
 def _master_synth_row(trade: dict, event: str) -> dict:
     entry = event == "Entry"
     return {
@@ -361,7 +369,7 @@ def _master_synth_row(trade: dict, event: str) -> dict:
         "script": trade.get("script"),
         "tier": trade.get("tier"),
         "side": trade.get("side"),
-        "strike": trade.get("strike"),
+        "strike": _pair_strike(trade),
         "expiry": trade.get("expiry"),
         "call_symbol": trade.get("call_symbol"),
         "put_symbol": trade.get("put_symbol"),
@@ -503,7 +511,7 @@ def _ratio_row(trade: dict, event: str) -> dict:
         "script": trade.get("script"),
         "tier": trade.get("tier") or "base",
         "side": trade.get("side"),
-        "strike": trade.get("strike"),
+        "strike": _pair_strike(trade),
         "expiry": trade.get("expiry"),
         "long_opt": trade.get("long_opt"),
         "short_opt": trade.get("short_opt"),
