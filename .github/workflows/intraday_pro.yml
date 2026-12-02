@@ -9,6 +9,8 @@ on:
     - cron: "20 4 * * 1-5"
     - cron: "40 9 * * 1-5"
   workflow_dispatch:
+  repository_dispatch:
+    types: [intraday-paper]
 
 jobs:
   paper:

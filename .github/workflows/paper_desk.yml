@@ -12,6 +12,8 @@ on:
     # 14:50 IST (09:20 UTC), weekdays. Exit at 15:00, then a flat book can enter at 15:05.
     - cron: "20 9 * * 1-5"
   workflow_dispatch:
+  repository_dispatch:
+    types: [master-paper]
 
 jobs:
   paper:
