@@ -1,0 +1,49 @@
+{
+  "updated_at": "2026-12-03 10:06:25",
+  "days": [
+    {
+      "day": "2026-12-03",
+      "checked_at": "2026-12-03 10:06:25",
+      "scripts": [
+        {
+          "script": "BANKNIFTY",
+          "spot": 63507.05,
+          "pcr": 0.9788,
+          "rank": 0.6441,
+          "tier": "",
+          "side": "",
+          "expiry": "2026-12-29",
+          "reason": "BankNifty 64.4% is outside base 20/80 and filler 25/75."
+        },
+        {
+          "script": "SENSEX",
+          "spot": 83449.87,
+          "pcr": 1.1063,
+          "rank": 0.4576,
+          "tier": "",
+          "side": "",
+          "expiry": "2026-12-03",
+          "reason": "Sensex 45.8% is outside base 20/80 and filler 25/75."
+        },
+        {
+          "script": "NIFTY",
+          "spot": 25609.05,
+          "pcr": 1.1632,
+          "rank": 0.7119,
+          "tier": "",
+          "side": "",
+          "expiry": "2026-12-08",
+          "reason": "Nifty 71.2% is outside base 10/90 and filler 25/75."
+        }
+      ],
+      "buy": {
+        "taken": false,
+        "summary": "No position. BankNifty 64.4% is outside base 20/80 and filler 25/75. Sensex 45.8% is outside base 20/80 and filler 25/75. Nifty 71.2% is outside base 10/90 and filler 25/75."
+      },
+      "ratio": {
+        "taken": false,
+        "summary": "No position. BankNifty 64.4% is outside base 20/80 and filler 25/75. Sensex 45.8% is outside base 20/80 and filler 25/75. Nifty 71.2% is outside base 10/90 and filler 25/75."
+      }
+    }
+  ]
+}

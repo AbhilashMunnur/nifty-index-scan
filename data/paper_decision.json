@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 14:15:44",
+  "updated_at": "2026-12-02 14:15:49",
   "days": [
     {
       "day": "2026-11-23",
@@ -243,6 +243,50 @@
       "option_buy": {
         "taken": false,
         "summary": "No position. BankNifty 47.5% is outside base 20/80 and filler 30/70. Sensex 32.2% is outside base 20/80 and filler 30/70. Nifty 45.8% is outside base 10/90 and filler 30/70."
+      }
+    },
+    {
+      "day": "2026-12-02",
+      "checked_at": "2026-12-02 14:15:49",
+      "scripts": [
+        {
+          "script": "BANKNIFTY",
+          "spot": 63512.95,
+          "pcr": 0.9927,
+          "rank": 0.6441,
+          "tier": "",
+          "side": "",
+          "expiry": "2026-12-29",
+          "reason": "BankNifty 64.4% is outside base 20/80 and filler 25/75."
+        },
+        {
+          "script": "SENSEX",
+          "spot": 83472.7,
+          "pcr": 0.8903,
+          "rank": 0.4746,
+          "tier": "",
+          "side": "",
+          "expiry": "2026-12-03",
+          "reason": "Sensex 47.5% is outside base 20/80 and filler 25/75."
+        },
+        {
+          "script": "NIFTY",
+          "spot": 25611.4,
+          "pcr": 1.1334,
+          "rank": 0.7288,
+          "tier": "",
+          "side": "",
+          "expiry": "2026-12-08",
+          "reason": "Nifty 72.9% is outside base 10/90 and filler 25/75."
+        }
+      ],
+      "synthetic": {
+        "taken": false,
+        "summary": "No position. BankNifty 64.4% is outside base 20/80 and filler 25/75. Sensex 47.5% is outside base 20/80 and filler 25/75. Nifty 72.9% is outside base 10/90 and filler 25/75."
+      },
+      "option_buy": {
+        "taken": false,
+        "summary": "No position. BankNifty 64.4% is outside base 20/80 and filler 25/75. Sensex 47.5% is outside base 20/80 and filler 25/75. Nifty 72.9% is outside base 10/90 and filler 25/75."
       }
     }
   ]
