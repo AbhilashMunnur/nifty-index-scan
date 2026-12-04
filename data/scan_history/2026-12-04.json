@@ -441,6 +441,55 @@
         }
       ],
       "slot": "2026-12-04 12:00"
+    },
+    {
+      "updated_at": "2026-12-04 12:23:00",
+      "expiry": "2026-12-10",
+      "atm": 83800.0,
+      "lot_size": 20,
+      "strikes": [
+        {
+          "label": "ITM2",
+          "strike": 83600.0,
+          "call_oi": 170480,
+          "put_oi": 318320,
+          "call_ltp": 898.7,
+          "put_ltp": 535.5
+        },
+        {
+          "label": "ITM1",
+          "strike": 83700.0,
+          "call_oi": 173160,
+          "put_oi": 317600,
+          "call_ltp": 839.8,
+          "put_ltp": 575.8
+        },
+        {
+          "label": "ATM",
+          "strike": 83800.0,
+          "call_oi": 183420,
+          "put_oi": 245740,
+          "call_ltp": 783.5,
+          "put_ltp": 620.05
+        },
+        {
+          "label": "OTM1",
+          "strike": 83900.0,
+          "call_oi": 162320,
+          "put_oi": 200980,
+          "call_ltp": 728.55,
+          "put_ltp": 663.25
+        },
+        {
+          "label": "OTM2",
+          "strike": 84000.0,
+          "call_oi": 509800,
+          "put_oi": 468060,
+          "call_ltp": 676.45,
+          "put_ltp": 712.35
+        }
+      ],
+      "slot": "2026-12-04 12:15"
     }
   ],
   "nifty_oi": [
@@ -884,6 +933,55 @@
         }
       ],
       "slot": "2026-12-04 12:00"
+    },
+    {
+      "updated_at": "2026-12-04 12:22:45",
+      "expiry": "2026-12-08",
+      "atm": 25700.0,
+      "lot_size": 65,
+      "strikes": [
+        {
+          "label": "ITM2",
+          "strike": 25600.0,
+          "call_oi": 3713190,
+          "put_oi": 12862135,
+          "call_ltp": 234.15,
+          "put_ltp": 99.65
+        },
+        {
+          "label": "ITM1",
+          "strike": 25650.0,
+          "call_oi": 2668510,
+          "put_oi": 8773245,
+          "call_ltp": 202.75,
+          "put_ltp": 117.6
+        },
+        {
+          "label": "ATM",
+          "strike": 25700.0,
+          "call_oi": 10648170,
+          "put_oi": 14081210,
+          "call_ltp": 173.6,
+          "put_ltp": 138.95
+        },
+        {
+          "label": "OTM1",
+          "strike": 25750.0,
+          "call_oi": 5865470,
+          "put_oi": 4357665,
+          "call_ltp": 147.05,
+          "put_ltp": 162.05
+        },
+        {
+          "label": "OTM2",
+          "strike": 25800.0,
+          "call_oi": 12351430,
+          "put_oi": 6475755,
+          "call_ltp": 123.05,
+          "put_ltp": 188.25
+        }
+      ],
+      "slot": "2026-12-04 12:15"
     }
   ],
   "nifty_fut": [
