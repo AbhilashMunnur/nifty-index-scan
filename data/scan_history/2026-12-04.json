@@ -2,6 +2,104 @@
   "date": "2026-12-04",
   "sensex_oi": [
     {
+      "updated_at": "2026-12-04 09:34:15",
+      "expiry": "2026-12-10",
+      "atm": 83500.0,
+      "lot_size": 20,
+      "strikes": [
+        {
+          "label": "ITM2",
+          "strike": 83300.0,
+          "call_oi": 92060,
+          "put_oi": 207040,
+          "call_ltp": 940.0,
+          "put_ltp": 588.45
+        },
+        {
+          "label": "ITM1",
+          "strike": 83400.0,
+          "call_oi": 163180,
+          "put_oi": 316740,
+          "call_ltp": 884.4,
+          "put_ltp": 630.25
+        },
+        {
+          "label": "ATM",
+          "strike": 83500.0,
+          "call_oi": 487100,
+          "put_oi": 621160,
+          "call_ltp": 828.9,
+          "put_ltp": 671.4
+        },
+        {
+          "label": "OTM1",
+          "strike": 83600.0,
+          "call_oi": 216380,
+          "put_oi": 246140,
+          "call_ltp": 776.0,
+          "put_ltp": 717.65
+        },
+        {
+          "label": "OTM2",
+          "strike": 83700.0,
+          "call_oi": 178840,
+          "put_oi": 152020,
+          "call_ltp": 723.75,
+          "put_ltp": 767.15
+        }
+      ],
+      "slot": "2026-12-04 09:30"
+    },
+    {
+      "updated_at": "2026-12-04 09:46:39",
+      "expiry": "2026-12-10",
+      "atm": 83500.0,
+      "lot_size": 20,
+      "strikes": [
+        {
+          "label": "ITM2",
+          "strike": 83300.0,
+          "call_oi": 99540,
+          "put_oi": 215860,
+          "call_ltp": 948.7,
+          "put_ltp": 550.3
+        },
+        {
+          "label": "ITM1",
+          "strike": 83400.0,
+          "call_oi": 200980,
+          "put_oi": 343680,
+          "call_ltp": 890.75,
+          "put_ltp": 594.95
+        },
+        {
+          "label": "ATM",
+          "strike": 83500.0,
+          "call_oi": 536420,
+          "put_oi": 641760,
+          "call_ltp": 832.55,
+          "put_ltp": 635.4
+        },
+        {
+          "label": "OTM1",
+          "strike": 83600.0,
+          "call_oi": 248280,
+          "put_oi": 276500,
+          "call_ltp": 778.55,
+          "put_ltp": 683.35
+        },
+        {
+          "label": "OTM2",
+          "strike": 83700.0,
+          "call_oi": 208180,
+          "put_oi": 160020,
+          "call_ltp": 725.05,
+          "put_ltp": 728.8
+        }
+      ],
+      "slot": "2026-12-04 09:45"
+    },
+    {
       "updated_at": "2026-12-04 10:13:55",
       "expiry": "2026-12-10",
       "atm": 83500.0,
@@ -98,6 +196,55 @@
         }
       ],
       "slot": "2026-12-04 10:15"
+    },
+    {
+      "updated_at": "2026-12-04 10:32:03",
+      "expiry": "2026-12-10",
+      "atm": 83700.0,
+      "lot_size": 20,
+      "strikes": [
+        {
+          "label": "ITM2",
+          "strike": 83500.0,
+          "call_oi": 441100,
+          "put_oi": 689120,
+          "call_ltp": 901.45,
+          "put_ltp": 559.55
+        },
+        {
+          "label": "ITM1",
+          "strike": 83600.0,
+          "call_oi": 229040,
+          "put_oi": 296560,
+          "call_ltp": 840.0,
+          "put_ltp": 602.1
+        },
+        {
+          "label": "ATM",
+          "strike": 83700.0,
+          "call_oi": 234260,
+          "put_oi": 269420,
+          "call_ltp": 786.15,
+          "put_ltp": 648.5
+        },
+        {
+          "label": "OTM1",
+          "strike": 83800.0,
+          "call_oi": 223700,
+          "put_oi": 130560,
+          "call_ltp": 731.9,
+          "put_ltp": 691.3
+        },
+        {
+          "label": "OTM2",
+          "strike": 83900.0,
+          "call_oi": 124960,
+          "put_oi": 64340,
+          "call_ltp": 679.7,
+          "put_ltp": 740.1
+        }
+      ],
+      "slot": "2026-12-04 10:30"
     },
     {
       "updated_at": "2026-12-04 10:59:36",
@@ -200,6 +347,104 @@
   ],
   "nifty_oi": [
     {
+      "updated_at": "2026-12-04 09:32:53",
+      "expiry": "2026-12-08",
+      "atm": 25650.0,
+      "lot_size": 65,
+      "strikes": [
+        {
+          "label": "ITM2",
+          "strike": 25550.0,
+          "call_oi": 1134900,
+          "put_oi": 5389085,
+          "call_ltp": 249.4,
+          "put_ltp": 122.6
+        },
+        {
+          "label": "ITM1",
+          "strike": 25600.0,
+          "call_oi": 5825170,
+          "put_oi": 12203230,
+          "call_ltp": 218.9,
+          "put_ltp": 142.2
+        },
+        {
+          "label": "ATM",
+          "strike": 25650.0,
+          "call_oi": 4576195,
+          "put_oi": 5062330,
+          "call_ltp": 190.4,
+          "put_ltp": 163.2
+        },
+        {
+          "label": "OTM1",
+          "strike": 25700.0,
+          "call_oi": 10840765,
+          "put_oi": 8854430,
+          "call_ltp": 164.65,
+          "put_ltp": 186.75
+        },
+        {
+          "label": "OTM2",
+          "strike": 25750.0,
+          "call_oi": 4150445,
+          "put_oi": 1240655,
+          "call_ltp": 140.65,
+          "put_ltp": 213.55
+        }
+      ],
+      "slot": "2026-12-04 09:30"
+    },
+    {
+      "updated_at": "2026-12-04 09:46:25",
+      "expiry": "2026-12-08",
+      "atm": 25600.0,
+      "lot_size": 65,
+      "strikes": [
+        {
+          "label": "ITM2",
+          "strike": 25500.0,
+          "call_oi": 2487160,
+          "put_oi": 10011300,
+          "call_ltp": 276.2,
+          "put_ltp": 97.5
+        },
+        {
+          "label": "ITM1",
+          "strike": 25550.0,
+          "call_oi": 1353235,
+          "put_oi": 5396495,
+          "call_ltp": 244.25,
+          "put_ltp": 114.8
+        },
+        {
+          "label": "ATM",
+          "strike": 25600.0,
+          "call_oi": 7261540,
+          "put_oi": 12109175,
+          "call_ltp": 213.35,
+          "put_ltp": 134.6
+        },
+        {
+          "label": "OTM1",
+          "strike": 25650.0,
+          "call_oi": 6509425,
+          "put_oi": 5156255,
+          "call_ltp": 185.55,
+          "put_ltp": 155.85
+        },
+        {
+          "label": "OTM2",
+          "strike": 25700.0,
+          "call_oi": 11488360,
+          "put_oi": 7804875,
+          "call_ltp": 159.55,
+          "put_ltp": 179.3
+        }
+      ],
+      "slot": "2026-12-04 09:45"
+    },
+    {
       "updated_at": "2026-12-04 10:13:37",
       "expiry": "2026-12-08",
       "atm": 25600.0,
@@ -296,6 +541,55 @@
         }
       ],
       "slot": "2026-12-04 10:15"
+    },
+    {
+      "updated_at": "2026-12-04 10:31:28",
+      "expiry": "2026-12-08",
+      "atm": 25650.0,
+      "lot_size": 65,
+      "strikes": [
+        {
+          "label": "ITM2",
+          "strike": 25550.0,
+          "call_oi": 1097720,
+          "put_oi": 6440980,
+          "call_ltp": 256.0,
+          "put_ltp": 99.1
+        },
+        {
+          "label": "ITM1",
+          "strike": 25600.0,
+          "call_oi": 5365295,
+          "put_oi": 11789635,
+          "call_ltp": 223.05,
+          "put_ltp": 117.2
+        },
+        {
+          "label": "ATM",
+          "strike": 25650.0,
+          "call_oi": 4446260,
+          "put_oi": 6656845,
+          "call_ltp": 192.5,
+          "put_ltp": 135.65
+        },
+        {
+          "label": "OTM1",
+          "strike": 25700.0,
+          "call_oi": 12163320,
+          "put_oi": 9931870,
+          "call_ltp": 164.75,
+          "put_ltp": 157.5
+        },
+        {
+          "label": "OTM2",
+          "strike": 25750.0,
+          "call_oi": 4703465,
+          "put_oi": 1487460,
+          "call_ltp": 139.55,
+          "put_ltp": 182.45
+        }
+      ],
+      "slot": "2026-12-04 10:30"
     },
     {
       "updated_at": "2026-12-04 10:59:23",
@@ -398,6 +692,36 @@
   ],
   "nifty_fut": [
     {
+      "updated_at": "2026-12-04 09:31:08",
+      "tradingsymbol": "NIFTY29DEC26FUT",
+      "token": "58875",
+      "expiry": "2026-12-29",
+      "lot_size": 65,
+      "price": 25775.9,
+      "oi": 12201280,
+      "slot": "2026-12-04 09:30"
+    },
+    {
+      "updated_at": "2026-12-04 09:45:58",
+      "tradingsymbol": "NIFTY29DEC26FUT",
+      "token": "58875",
+      "expiry": "2026-12-29",
+      "lot_size": 65,
+      "price": 25767.3,
+      "oi": 12201020,
+      "slot": "2026-12-04 09:45"
+    },
+    {
+      "updated_at": "2026-12-04 10:01:05",
+      "tradingsymbol": "NIFTY29DEC26FUT",
+      "token": "58875",
+      "expiry": "2026-12-29",
+      "lot_size": 65,
+      "price": 25765.3,
+      "oi": 12201735,
+      "slot": "2026-12-04 10:00"
+    },
+    {
       "updated_at": "2026-12-04 10:26:38",
       "tradingsymbol": "NIFTY29DEC26FUT",
       "token": "58875",
@@ -406,9 +730,79 @@
       "price": 25763.0,
       "oi": 12337065,
       "slot": "2026-12-04 10:15"
+    },
+    {
+      "updated_at": "2026-12-04 10:31:19",
+      "tradingsymbol": "NIFTY29DEC26FUT",
+      "token": "58875",
+      "expiry": "2026-12-29",
+      "lot_size": 65,
+      "price": 25782.8,
+      "oi": 12344215,
+      "slot": "2026-12-04 10:30"
+    },
+    {
+      "updated_at": "2026-12-04 10:46:05",
+      "tradingsymbol": "NIFTY29DEC26FUT",
+      "token": "58875",
+      "expiry": "2026-12-29",
+      "lot_size": 65,
+      "price": 25890.0,
+      "oi": 12359880,
+      "slot": "2026-12-04 10:45"
+    },
+    {
+      "updated_at": "2026-12-04 11:01:07",
+      "tradingsymbol": "NIFTY29DEC26FUT",
+      "token": "58875",
+      "expiry": "2026-12-29",
+      "lot_size": 65,
+      "price": 25894.0,
+      "oi": 12386595,
+      "slot": "2026-12-04 11:00"
+    },
+    {
+      "updated_at": "2026-12-04 11:16:21",
+      "tradingsymbol": "NIFTY29DEC26FUT",
+      "token": "58875",
+      "expiry": "2026-12-29",
+      "lot_size": 65,
+      "price": 25900.0,
+      "oi": 12403885,
+      "slot": "2026-12-04 11:15"
     }
   ],
   "sensex_fut": [
+    {
+      "updated_at": "2026-12-04 09:31:08",
+      "tradingsymbol": "SENSEX26DECFUT",
+      "token": "1145756",
+      "expiry": "2026-12-31",
+      "lot_size": 20,
+      "price": 84092.7,
+      "oi": 36320,
+      "slot": "2026-12-04 09:30"
+    },
+    {
+      "updated_at": "2026-12-04 09:45:59",
+      "tradingsymbol": "SENSEX26DECFUT",
+      "token": "1145756",
+      "expiry": "2026-12-31",
+      "lot_size": 20,
+      "price": 83999.0,
+      "oi": 36360,
+      "slot": "2026-12-04 09:45"
+    },
+    {
+      "updated_at": "2026-12-04 10:01:05",
+      "tradingsymbol": "SENSEX26DECFUT",
+      "token": "1145756",
+      "expiry": "2026-12-31",
+      "lot_size": 20,
+      "price": 84001.1,
+      "oi": 36340,
+      "slot": "2026-12-04 10:00"
+    },
     {
       "updated_at": "2026-12-04 10:26:39",
       "tradingsymbol": "SENSEX26DECFUT",
@@ -418,6 +812,46 @@
       "price": 84100.0,
       "oi": 35640,
       "slot": "2026-12-04 10:15"
+    },
+    {
+      "updated_at": "2026-12-04 10:31:19",
+      "tradingsymbol": "SENSEX26DECFUT",
+      "token": "1145756",
+      "expiry": "2026-12-31",
+      "lot_size": 20,
+      "price": 84124.85,
+      "oi": 35620,
+      "slot": "2026-12-04 10:30"
+    },
+    {
+      "updated_at": "2026-12-04 10:46:06",
+      "tradingsymbol": "SENSEX26DECFUT",
+      "token": "1145756",
+      "expiry": "2026-12-31",
+      "lot_size": 20,
+      "price": 84498.3,
+      "oi": 34260,
+      "slot": "2026-12-04 10:45"
+    },
+    {
+      "updated_at": "2026-12-04 11:01:08",
+      "tradingsymbol": "SENSEX26DECFUT",
+      "token": "1145756",
+      "expiry": "2026-12-31",
+      "lot_size": 20,
+      "price": 84499.2,
+      "oi": 34340,
+      "slot": "2026-12-04 11:00"
+    },
+    {
+      "updated_at": "2026-12-04 11:16:22",
+      "tradingsymbol": "SENSEX26DECFUT",
+      "token": "1145756",
+      "expiry": "2026-12-31",
+      "lot_size": 20,
+      "price": 84545.75,
+      "oi": 33720,
+      "slot": "2026-12-04 11:15"
     }
   ]
 }

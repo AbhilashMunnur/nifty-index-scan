@@ -2,27 +2,27 @@
   "sessions": [
     {
       "name": "NIFTY",
-      "day": "2026-11-25",
-      "label": "LONG BUILDUP",
+      "day": "2026-12-03",
+      "label": "SHORT BUILDUP",
       "lines": [
-        "NIFTY FUT DAY \u2014 25 Nov 2026 16:03",
+        "NIFTY FUT DAY \u2014 03 Dec 2026 18:19",
         "NIFTY29DEC26FUT  expiry 2026-12-29",
-        "2026-11-25 09:31:05 \u2192 2026-11-25 15:16:03  LONG BUILDUP",
-        "Lots 176,027 \u2192 185,338  (+9,311, +5.29%)",
-        "Price 25,897.00 \u2192 25,945.00  (+48.00)",
+        "2026-12-03 09:31:15 \u2192 2026-12-03 15:31:14  SHORT BUILDUP",
+        "Lots 183,750 \u2192 188,051  (+4,301, +2.34%)",
+        "Price 25,909.40 \u2192 25,772.00  (-137.40)",
         "Whole session. Futures price and futures open interest."
       ]
     },
     {
       "name": "SENSEX",
-      "day": "2026-11-25",
-      "label": "SHORT COVERING",
+      "day": "2026-12-03",
+      "label": "SHORT BUILDUP",
       "lines": [
-        "SENSEX FUT DAY \u2014 25 Nov 2026 16:03",
-        "SENSEX26NOVFUT  expiry 2026-11-26",
-        "2026-11-25 09:31:06 \u2192 2026-11-25 15:16:04  SHORT COVERING",
-        "Lots 1,505 \u2192 1,346  (-159, -10.56%)",
-        "Price 83,951.65 \u2192 84,070.35  (+118.70)",
+        "SENSEX FUT DAY \u2014 03 Dec 2026 18:19",
+        "SENSEX26DECFUT  expiry 2026-12-31",
+        "2026-12-03 09:31:16 \u2192 2026-12-03 15:31:15  SHORT BUILDUP",
+        "Lots 1,786 \u2192 1,832  (+46, +2.58%)",
+        "Price 84,573.90 \u2192 84,040.00  (-533.90)",
         "Whole session. Futures price and futures open interest."
       ]
     }
