@@ -199,5 +199,29 @@
       ],
       "slot": "2026-12-04 10:15"
     }
+  ],
+  "nifty_fut": [
+    {
+      "updated_at": "2026-12-04 10:26:38",
+      "tradingsymbol": "NIFTY29DEC26FUT",
+      "token": "58875",
+      "expiry": "2026-12-29",
+      "lot_size": 65,
+      "price": 25763.0,
+      "oi": 12337065,
+      "slot": "2026-12-04 10:15"
+    }
+  ],
+  "sensex_fut": [
+    {
+      "updated_at": "2026-12-04 10:26:39",
+      "tradingsymbol": "SENSEX26DECFUT",
+      "token": "1145756",
+      "expiry": "2026-12-31",
+      "lot_size": 20,
+      "price": 84100.0,
+      "oi": 35640,
+      "slot": "2026-12-04 10:15"
+    }
   ]
 }
